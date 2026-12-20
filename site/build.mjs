@@ -12,6 +12,7 @@ import { execFileSync } from "node:child_process";
 import { marked } from "marked";
 
 const github = "https://github.com/sampsn/oser";
+const discord = "https://discord.gg/T8PPGwX8hq";
 const read = (file) => readFileSync(file, "utf8");
 const escape = (s) =>
   s
@@ -107,6 +108,18 @@ for (const page of pages.values())
   if (page.file !== front && !ordered.includes(page))
     throw Error("Not listed in the roadmap: " + page.file);
 
+// Keep semantic column headers and copy their text to narrow-screen row labels.
+function labelCells(table) {
+  const labels = [...table.matchAll(/<th>(.*?)<\/th>/gs)].map((m) =>
+    m[1].replace(/<[^>]+>/g, ""),
+  );
+  let i = 0;
+  return table.replaceAll("<th>", '<th scope="col">').replace(/<td>/g, () => {
+    const text = labels[i++ % labels.length];
+    return `<td><span class="cell-label" aria-hidden="true">${text}</span>`;
+  });
+}
+
 function html(file, source) {
   const rendered = marked
     .parse(source)
@@ -126,14 +139,22 @@ function html(file, source) {
     )
   )
     throw Error("Unexpected active content in " + file);
-  return rendered;
+  return rendered
+    .replace(/<table>.*?<\/table>/gs, labelCells)
+    .replaceAll(
+      "<details><summary>Review questions</summary>",
+      '<details class="review"><summary>Review questions</summary>',
+    )
+    .replace(
+      /<details><summary>([^<]+)<\/summary>([^<]*)<\/details>/g,
+      '<details class="question"><summary>$1</summary><p class="answer"><b>Answer</b> $2</p></details>',
+    );
 }
 
 function directory() {
   let first = true;
   const body = index.source
     .split("\n## Reference")[0]
-    .replace(/^### .+\n/gm, "")
     .replace(projectRows, (_, label, file, optional) => {
       const project = pages.get(file);
       const links = order
@@ -142,7 +163,7 @@ function directory() {
         .join("\n");
       const open = first ? " open" : "";
       first = false;
-      return `\n<details${open}>\n<summary>${escape(label)}${optional ? " (optional)" : ""}</summary>
+      return `\n<details${open}>\n<summary>${escape(label)}${optional ? " <small>(optional)</small>" : ""}</summary>
 <ul><li>${link(project.route, "Project notes and prerequisites")}</li>
 ${links}</ul></details>\n`;
     });
@@ -163,14 +184,11 @@ function neighbors(page) {
     i = list.indexOf(page);
   const before = list[i - 1],
     after = list[i + 1];
-  const links = [
-    before && link(before.route, "Previous · " + before.code),
-    link(project.route, project.title),
-    after
-      ? link(after.route, "Next · " + after.code)
-      : link(pages.get(home).route, "All projects"),
-  ];
-  return `<nav aria-label="Exercise navigation">${links.filter(Boolean).join(" &nbsp; | &nbsp; ")}</nav>`;
+  return `<nav class="neighbors" aria-label="Exercise navigation">
+    ${before ? link(before.route, "Previous · " + before.code) : ""}
+    <span>${link(project.route, project.title)}</span>
+    ${after ? link(after.route, "Next · " + after.code) : link(pages.get(home).route, "All projects")}
+  </nav>`;
 }
 
 function document(page, body) {
@@ -181,6 +199,10 @@ function document(page, body) {
       ? `<b aria-current="page">${label}</b>`
       : link(pages.get(f).route, label),
   );
+  const directory = `<nav class="directory" aria-label="Directory">
+    <div>${nav.join(" ")}</div>
+    <div><strong>Projects</strong>${groups.map((g) => link(roadmap + "#" + slug(g), g)).join(" ")}</div>
+  </nav>`;
   const edit = file
     ? link(github + "/edit/main/curriculum/" + file, "Edit this page") +
       " · " +
@@ -201,19 +223,18 @@ function document(page, body) {
 <link rel="canonical" href="https://oser.cc${route}">
 <link rel="icon" type="image/svg+xml" href="/oser.svg">
 <script src="/mode.js"></script>
-${route === "/" ? '<script src="/legacy.js" defer></script>' : ""}
+${file === front ? '<script src="/legacy.js" defer></script>' : ""}
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<aside><nav aria-label="Directory">
-<a href="/" class="brand"${route === "/" ? ' aria-current="page"' : ""}>~oser/</a> <button type="button" id="mode" hidden>Light mode</button>
-${nav.join(" ")} ${link(github, "GitHub")}
-<p>Projects</p>
-${groups.map((g) => link(roadmap + "#" + slug(g), g)).join(" ")}
-<p>Elsewhere</p>
-${link(github + "/discussions", "Discussions")} ${link(github + "/issues", "Issues")}
-</nav></aside>
-<main${route === "/" ? ' class="home"' : ""}>${body}</main>
+<header>
+  <a class="brand" href="/" aria-label="OSER home">~oser/</a>
+  <nav aria-label="Community">${link(github, "GitHub")} ${link(discord, "Discord")}</nav>
+  <button type="button" id="mode" hidden>Light mode</button>
+  <details class="mobile"><summary>Menu</summary>${directory}</details>
+</header>
+<aside>${directory}</aside>
+<main${file === front ? ' class="home"' : ""}>${body}</main>
 <footer>${edit}
 <p>Download <a href="/systems-engineering-roadmap.md" download>Markdown</a> · <a href="/systems-engineering-roadmap.zip" download>Obsidian ZIP</a></p>
 <p>OSER · Gabriel Sampson and contributors · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · ${link(github + "/blob/main/PRIVACY.md", "Privacy")}</p>
