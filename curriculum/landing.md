@@ -1,4 +1,4 @@
-# Learn systems programming
+# Learn Systems Programming
 
 In the age of AI, learning has never been more important. Understanding the code, the architecture and the fundementals are what seperates prompters from engineers. This site is a *human-curated*  collection of {{projects}} projects for your growth.
 
@@ -21,6 +21,7 @@ We teach building small tools so you have the foundations to engineer larger sys
 - [Distributed Systems](README.md#distributed-systems) — replicate and partition data while preserving consistency across failures.
 - [Systems Performance](README.md#systems-performance) — measure how memory access, instruction choice and CPU scheduling affect a workload.
 - [OS and Kernels](README.md#os-and-kernels) — implement scheduling policies, trace xv6 system calls and build Linux device drivers.
+- [Software Engineering](README.md) — architect software (coming soon)
 
 ## Contribute
 

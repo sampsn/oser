@@ -2,13 +2,13 @@
 
 ## Getting started
 
-Build small programs that produce something you can inspect, then combine them into a working system. Start with the first Unix command if you know basic programming in any language. You can use the roadmap without buying a book. Use the public documentation and examples under **Also** for the concrete task. The C++ section teaches the C++ it uses.
+We will be building small programs you can run and inspect, then combine them into systems. If you know basic programming in any language, start with the first Unix command. You don't need to buy a book. Each exercise points to free documentation and examples under **Also**.
 
 ### Prerequisites and a first session
 
-Before starting, try a tiny problem in a language you already know. Given an array of words, write a function that counts nonempty strings. A list containing an empty string, cat and dog gives two. An empty list gives zero. Try a simple record holding a name and a count. If that feels new, pause for [Beej’s C introduction](https://beej.us/guide/bgc/html/split/hello-world.html) and read about variables, control flow, functions, arrays and structs in the [free book](https://beej.us/guide/bgc/html/split/). Pointers and manual memory management come later.
+Before you start, try this in any language you know. Given an array of words, count the nonempty ones. A list of cat, an empty string and dog gives two. An empty list gives zero. Then try a record that holds a name and a count. If either feels new, spend some time with [Beej’s C introduction](https://beej.us/guide/bgc/html/split/hello-world.html) and the [free book](https://beej.us/guide/bgc/html/split/) on variables, control flow, functions, arrays and structs. Pointers and manual memory come later.
 
-Open a terminal. Use `pwd` to find your location, `mkdir oser-lab` to create a working folder and `cd oser-lab` to enter it. Save a plain text file in that folder and use `ls` to confirm its name. Keep experiments and tests here. Start [the echo exercise](01-unix-tools/01a.md) with a file named `say.c`. A successful first session ends with a program that prints its arguments. In [the testing exercise](01-unix-tools/01b.md) you will catch a bug and save a tested version.
+Open a terminal and make a folder for your work. `pwd` shows where you are, `mkdir oser-lab` creates the folder and `cd oser-lab` takes you in. Save a plain text file there and use `ls` to confirm its name. Keep all your experiments and tests in this folder. Start [the echo exercise](01-unix-tools/01a.md) with a file called `say.c`. By the end of your first session you should have a program that prints its arguments. In [the testing exercise](01-unix-tools/01b.md) you'll catch a bug and save a tested version.
 
 ### Environment setup
 
@@ -48,16 +48,17 @@ Choose the system you want to build next. You can start early if you already kno
 
 | Specialization | Work to practice | Projects | Portfolio example |
 | --- | --- | --- | --- |
-| OS and Kernels | Implement scheduling policies, trace xv6 system calls and build Linux device drivers. | [Scheduling](10-scheduler/README.md) → [xv6](11-xv6/README.md) → [Kernel allocators](K01-pages/README.md) → [Filesystem](S01-filesystem/README.md) → [Status device](K02-module/README.md) → [Queue driver](K03-driver/README.md) → [Kernel patch](K04-kernel/README.md) | Demonstrate safe driver removal with work pending and submit a kernel patch for local review. |
+| OS and Kernels: Linux kernel development | Build Linux device drivers and prepare a kernel patch that another developer could review. | [Scheduling](10-scheduler/README.md) → [xv6](11-xv6/README.md) → [Status device](K02-module/README.md) → [Queue driver](K03-driver/README.md) (recommended) → [Kernel patch](K04-kernel/README.md) | Demonstrate safe driver removal with work pending and submit a kernel patch for local review. |
+| OS and Kernels: operating system internals | Implement scheduling policies, trace xv6 system calls and model kernel memory and storage. | [Scheduling](10-scheduler/README.md) → [xv6](11-xv6/README.md) → [Kernel allocators](K01-pages/README.md) → [Filesystem](S01-filesystem/README.md) | Show an xv6 change with a trace of the new behavior, then explain an allocation sequence or a filesystem consistency check. |
 | Networking | Build network protocols and diagnose why traffic stalls. | [UDP transfer](N01-udp/README.md) → [Packet analysis](N02-packets/README.md) → [HTTP server](N03-http/README.md) → [Linux monitor](13-monitor/README.md) | Use a packet trace and queue measurements to explain how your HTTP server handles a slow client. |
 | Distributed Systems | Replicate and partition data while preserving consistency across failures. | [Journaled storage](S02-storage/README.md) → [Replication](D01-replica/README.md) → [Raft](D02-consensus/README.md) → [Sharding](D03-shards/README.md) → [Distributed testing](D04-simulation/README.md) | Replay a leader failure and check whether the observed reads and writes form a legal history. |
 | Systems Performance | Measure how memory access, instruction choice and CPU scheduling affect a workload. | [Scheduling](10-scheduler/README.md) → [SIMD](A01-cpu/README.md) → [Linux monitor](13-monitor/README.md) | Compare scalar and SIMD code, then use a trace to distinguish CPU delay from a blocked server. |
 
-### Optional projects by specialization
+### Optional projects
 
-- **macOS systems work** — In OS and Kernels, follow [xv6](11-xv6/README.md) with [macOS monitor](M01-darwin/README.md) on a Mac. Build a memory monitor using Mach, Dispatch and XPC. Trace a file read through XNU.
-- **Kernel validation** — After [patching the kernel](K04-kernel/README.md), reuse [the Foundation TCP service](12-tcp/README.md). In [kernel regression testing](Q01-releases/README.md), compare two kernels under the same workload and demonstrate rollback. You can try [the ARM64 exception trace](K04-kernel/K04b.md) after [building and booting the kernel](K04-kernel/K04a.md).
-- **Storage systems** — The OS track uses [Filesystem](S01-filesystem/README.md) to study inodes and blocks. Distributed systems learners can add it before [Journaled storage](S02-storage/README.md) for filesystem practice, or start the journal with the file owner from [Binary records](08-records/README.md). For a storage-focused portfolio, show which writes survive a crash.
+- **macOS systems work** — On a Mac, follow [xv6](11-xv6/README.md) with the [macOS monitor](M01-darwin/README.md). It does not lead to the Linux path.
+- **Kernel validation** — After [patching the kernel](K04-kernel/README.md), use [kernel regression testing](Q01-releases/README.md) to compare two kernels under the same workload and rehearse a rollback.
+- **Storage systems** — [Filesystem](S01-filesystem/README.md) belongs to OS internals. Distributed systems learners can also take it before [Journaled storage](S02-storage/README.md).
 
 ### Reading an exercise
 
@@ -73,7 +74,7 @@ Pick one visible result, such as reading a split header without losing bytes. Fo
 
 After the buffer library, explain an ownership contract and diagnose a failed allocation. After the parallel search engine, demonstrate a shutdown bug with a one-slot queue and explain why the fix works. Start applying when you can build, debug and explain a substantial project relevant to the role. Keep learning while you apply.
 
-Choose two projects to polish. Keep a clean build command, a design sketch, a regression test and one short write-up with measurements or an annotated trace. For networking, show a slow-reader investigation. For kernel work, bring an xv6 change and a tested Linux patch. Explain the evidence behind the fix and what it cannot guarantee.
+Choose two projects to polish. Keep a clean build command, a design sketch, a regression test and one short write-up with measurements or an annotated trace. For networking, show a slow-reader investigation. For Linux kernel work, bring a tested patch and a driver that removes safely with work pending. For OS internals, bring an xv6 change with a trace. Explain the evidence behind the fix and what it cannot guarantee.
 
 ### Practicing with existing code
 

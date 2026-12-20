@@ -7,7 +7,7 @@
 
 Write a character device that passes bytes from one program to another in first-in, first-out (FIFO) order. A reader can sleep while the queue is empty and wake when data arrives.
 
-**First pass** — Keep the queue driver as a portfolio candidate. Explain waiting, lifetime and teardown.
+**First pass** — Practice sleeping, wakeups and safe removal before the kernel patch. Explain waiting, lifetime and teardown.
 
 1. [Implement device reads and writes for a single message](K03a.md)
 1. [Implement blocking reads and polling with kernel wait queues](K03b.md)
