@@ -6,11 +6,114 @@ import vm from "node:vm";
 const files = (dir) =>
   readdirSync(dir, { recursive: true }).map((f) => dir + "/" + f);
 const read = (f) => readFileSync(f, "utf8");
+const paths = JSON.parse(read("site/paths.json"));
+const redirects = new Set(
+  Object.keys(paths).map((id) => "dist/" + id + "/index.html"),
+);
 const html = new Map(
   files("dist")
-    .filter((f) => f.endsWith(".html"))
+    .filter((f) => f.endsWith(".html") && !redirects.has(f))
     .map((f) => [f, read(f)]),
 );
+test("old paths redirect directly to the new descriptive pages", () => {
+  assert.equal(paths["01a"], "unix/echo");
+  assert.equal(paths.q01c, "kernel-testing/rollback");
+  assert.equal(new Set(Object.values(paths)).size, Object.keys(paths).length);
+  for (const [id, target] of Object.entries(paths)) {
+    const redirect = read("dist/" + id + "/index.html");
+    assert.ok(redirect.includes('content="0;url=/' + target + '/"'), id);
+    assert.ok(html.has("dist/" + target + "/index.html"), target);
+  }
+});
+
+test("each project numbers only its own exercises in reading order", () => {
+  const home = html.get("dist/roadmap/index.html");
+  const projects = new Set();
+  const page = (href) => html.get("dist" + href + "index.html");
+  for (const [, links] of home.matchAll(
+    /<div class="project-links">(.*?)<\/div>/gs,
+  )) {
+    const hrefs = [...links.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+    const project = hrefs.shift();
+    const final = hrefs.pop();
+    projects.add(project);
+    assert.match(project, /^\/[a-z][a-z0-9-]*\/$/);
+    assert.doesNotMatch(page(project), /<h1>(?:[A-Z]?\d\d|Exercise \d+) · /);
+    for (const markup of [links, page(project)]) {
+      const list = markup.match(/<ol>(.*?)<\/ol>/s)?.[1];
+      assert.ok(list, project);
+      const items = [...list.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+      assert.deepEqual(items, hrefs, project);
+      assert.ok(
+        markup.includes('href="' + final + '">Final project · '),
+        final,
+      );
+    }
+    for (const [i, href] of hrefs.entries()) {
+      assert.ok(href.startsWith(project), href);
+      const lesson = page(href);
+      assert.ok(lesson.includes("<h1>Exercise " + (i + 1) + " · "), href);
+      const next = hrefs[i + 1] ?? final;
+      const label = next === final ? "Final project" : String(i + 2);
+      assert.ok(
+        lesson.includes('href="' + next + '">Next · ' + label + "</a>"),
+        href,
+      );
+    }
+    assert.match(page(final), /<h1>Final project · /);
+    assert.ok(
+      page(final).includes(
+        'href="' + hrefs.at(-1) + '">Previous · ' + hrefs.length + "</a>",
+      ),
+    );
+  }
+  assert.ok(projects.size > 1);
+});
+
+test("Books uses project names and links to project notes", () => {
+  const books = html
+    .get("dist/books/index.html")
+    .split("<main>")[1]
+    .split("</main>")[0];
+  const home = html.get("dist/roadmap/index.html");
+  const projects = new Set(
+    [...home.matchAll(/href="([^"]+)">Project notes and prerequisites/g)].map(
+      (m) => m[1],
+    ),
+  );
+  const rows = [...books.matchAll(/<tbody>(.*?)<\/tbody>/gs)];
+  assert.ok(rows.length);
+  for (const [, body] of rows) {
+    for (const [, row] of body.matchAll(/<tr>(.*?)<\/tr>/gs)) {
+      const links = [...row.matchAll(/href="(\/[^"]+)">([^<]+)<\/a>/g)];
+      assert.ok(links.length, row);
+      for (const [, href, label] of links) {
+        assert.ok(projects.has(href), href);
+        assert.doesNotMatch(label, /^[a-z]?\d\d$/i);
+      }
+    }
+  }
+  assert.doesNotMatch(books, /\bProject [A-Z]?\d\d\b/);
+});
+
+test("the indexes link to exercises by their current positions", () => {
+  for (const name of ["dsa", "techniques"]) {
+    const markup = html
+      .get("dist/" + name + "/index.html")
+      .split("<main>")[1]
+      .split("</main>")[0];
+    const refs = [
+      ...markup.matchAll(/href="(\/[^/]+\/[^/]+\/)">([^<]+)<\/a>/g),
+    ];
+    assert.ok(refs.length > 0);
+    for (const [, href, label] of refs) {
+      const lesson = html.get("dist" + href + "index.html");
+      const number = lesson.match(/<h1>Exercise (\d+) · /)?.[1];
+      assert.ok(label.endsWith(number ? "#" + number : "final"), label);
+    }
+  }
+});
+
 test("pages link to real files, sections and editable source", () => {
   for (const [file, text] of html) {
     assert.match(text, /<h1[ >]/, file);
@@ -114,7 +217,7 @@ test("the Directory remembers the color mode and tolerates blocked storage", () 
 test("previous shared URLs point only to published local pages", () => {
   const legacy = JSON.parse(read("site/legacy.json"));
   for (const [key, id] of Object.entries(legacy))
-    assert.ok(html.has("dist/" + id + "/index.html"), key);
+    assert.ok(html.has("dist/" + (paths[id] ?? id) + "/index.html"), key);
   const location = {
     hash: "#guide",
     replace(url) {
@@ -136,7 +239,7 @@ test("previous shared URLs point only to published local pages", () => {
 test("the landing page leads to the first exercise, the roadmap and every path", () => {
   const text = html.get("dist/index.html");
   assert.ok(text, "landing page");
-  for (const url of ["/01a/", "/roadmap/", "/guide/"])
+  for (const url of ["/unix/echo/", "/roadmap/", "/guide/"])
     assert.ok(text.includes('href="' + url + '"'), url);
   for (const name of ["foundation", "os-and-kernels", "networking", "distributed-systems", "systems-performance"])
     assert.ok(text.includes('href="/roadmap/#' + name + '"'), name);
@@ -152,20 +255,24 @@ test("every page has a home link, community links and matching mobile and deskto
       /<a class="brand" href="\/" aria-label="OSER home">~oser\/<\/a>/,
       file,
     );
-    assert.ok(
-      header.includes('href="https://github.com/sampsn/oser">GitHub</a>'),
-      file,
-    );
-    assert.ok(
-      header.includes('href="https://discord.gg/T8PPGwX8hq">Discord</a>'),
-      file,
-    );
+    for (const [label, url] of [
+      ["GitHub", "https://github.com/sampsn/oser"],
+      ["Discord", "https://discord.gg/T8PPGwX8hq"],
+    ]) {
+      assert.ok(
+        header.includes(
+          `href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`,
+        ),
+        `${file} should open ${label} in a new tab`,
+      );
+    }
     assert.equal(text.match(/id="mode"/g)?.length, 1, file);
     assert.doesNotMatch(sidebar, /Elsewhere|GitHub|Discord|id="mode"/, file);
-    assert.ok(
-      header.includes(`<summary>Menu</summary>${sidebar}</details>`),
-      file,
-    );
+    const mobile = header.match(
+      /<details class="mobile">\s*<summary>Menu<\/summary>(.*?)<\/details>/s,
+    )?.[1];
+    assert.ok(mobile?.includes('aria-label="Directory"'), file);
+    assert.equal(mobile.trim(), sidebar.trim(), file);
   }
   const home = html.get("dist/roadmap/index.html");
   for (const [, stage] of read("curriculum/README.md").matchAll(/^### (.+)$/gm))
@@ -230,4 +337,62 @@ test("review questions keep the original question and answer in separate element
     }
   }
   assert.ok(count > 0);
+});
+
+test("Astro emits one static page per source with native navigation", () => {
+  const sources = files("curriculum").filter((f) => f.endsWith(".md"));
+  const rendered = [];
+  for (const [file, text] of html) {
+    if (file === "dist/404.html") continue;
+    const source = text.match(
+      /href="https:\/\/github.com\/sampsn\/oser\/edit\/main\/([^"]+)"/,
+    )?.[1];
+    rendered.push(source);
+    const exercise = /^curriculum\/[^/]+\/(?!README)/.test(source);
+    assert.equal(
+      text.match(/aria-label="Exercise navigation"/g)?.length ?? 0,
+      exercise ? 2 : 0,
+      file,
+    );
+    assert.doesNotMatch(
+      text,
+      /<astro-island\b|<script(?! src="\/(?:mode|legacy)\.js"| type="module" src="\/_astro\/Directory\.[\w.-]+\.js")/,
+      file,
+    );
+  }
+  assert.deepEqual(rendered.sort(), sources.sort());
+  assert.equal(
+    html.get("dist/roadmap/index.html").match(/<details open\b/g)?.length,
+    1,
+  );
+});
+
+test("only exercise pages have a discussion and each keeps its Workspace ID", () => {
+  const legacy = JSON.parse(read("site/legacy.json"));
+  const seen = new Set();
+  for (const [file, text] of html) {
+    assert.equal(text.match(/id="account"/g)?.length, 1, file);
+    assert.equal(text.match(/<script type="module"/g)?.length, 1, file);
+    const source = text.match(
+      /edit\/main\/curriculum\/[^/]+\/([^/"]+)\.md"/,
+    )?.[1];
+    const exercise = source && source !== "README";
+    const ids = [...text.matchAll(/id="comments" data-thread="([^"]+)"/g)];
+    assert.equal(ids.length, exercise ? 1 : 0, file);
+    if (!exercise) continue;
+    const id = ids[0][1];
+    assert.ok(!seen.has(id), id);
+    seen.add(id);
+    if (
+      /^[a-z]?\d{2}(?:[a-z]|-final)$/i.test(source) &&
+      Object.values(legacy).includes(source.toLowerCase())
+    ) {
+      assert.match(id, /^[a-z]/);
+      assert.equal(legacy[id], source.toLowerCase(), file);
+    } else {
+      assert.match(id, /^exercise-/);
+    }
+  }
+  assert.ok(seen.has("unix-tools-print-command-line-arguments-with-echo"));
+  assert.ok(seen.has("releases-final"));
 });
