@@ -189,3 +189,11 @@ td:first-child { font-weight: bold; }
   body, body * { color: black !important; }
   h1, h2, h3 { break-after: avoid; }
 }
+
+/* Landing page */
+.home h1 { font-size: 2rem; }
+.home h1 + p { font-size: 1.12rem; max-width: 38em; }
+.actions { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: center; margin-block: 1.4rem; }
+.button, .button:visited { display: inline-block; padding: .5rem 1rem; border: 1px solid var(--heading); border-radius: 3px; font-weight: bold; text-decoration: none; color: var(--paper); background: var(--heading); }
+.button:hover { color: var(--paper); background: var(--heading); opacity: .85; text-decoration: none; }
+.home pre { display: inline-block; max-width: 100%; margin: 0; padding: .8rem 1.2rem; border: 1px dotted var(--rule); }

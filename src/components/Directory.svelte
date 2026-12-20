@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { navigation, groups } from "../lib/curriculum";
+  import { navigation, groups, index } from "../lib/curriculum";
   let { current }: { current?: string } = $props();
 </script>
 
@@ -16,7 +16,7 @@
   <div>
     <strong>Projects</strong>
     {#each groups as group}
-      <a href={"/#" + group.id}>{group.name}</a>
+      <a href={index.route + "#" + group.id}>{group.name}</a>
     {/each}
   </div>
 </nav>

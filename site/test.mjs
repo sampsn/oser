@@ -27,7 +27,7 @@ test("old paths redirect directly to the new descriptive pages", () => {
 });
 
 test("each project numbers only its own exercises in reading order", () => {
-  const home = html.get("dist/index.html");
+  const home = html.get("dist/roadmap/index.html");
   const projects = new Set();
   const page = (href) => html.get("dist" + href + "index.html");
   for (const [, links] of home.matchAll(
@@ -75,7 +75,7 @@ test("Books uses project names and links to project notes", () => {
     .get("dist/books/index.html")
     .split("<main>")[1]
     .split("</main>")[0];
-  const home = html.get("dist/index.html");
+  const home = html.get("dist/roadmap/index.html");
   const projects = new Set(
     [...home.matchAll(/href="([^"]+)">Project notes and prerequisites/g)].map(
       (m) => m[1],
@@ -229,6 +229,20 @@ test("previous shared URLs point only to published local pages", () => {
     window: { addEventListener() {} },
   });
   assert.equal(location.href, "/guide/");
+  location.hash = "#foundation";
+  vm.runInNewContext(read("dist/legacy.js"), {
+    location,
+    window: { addEventListener() {} },
+  });
+  assert.equal(location.href, "/roadmap/#foundation");
+});
+test("the landing page leads to the first exercise, the roadmap and every path", () => {
+  const text = html.get("dist/index.html");
+  assert.ok(text, "landing page");
+  for (const url of ["/unix/echo/", "/roadmap/", "/guide/"])
+    assert.ok(text.includes('href="' + url + '"'), url);
+  for (const name of ["foundation", "os-and-kernels", "networking", "distributed-systems", "systems-performance"])
+    assert.ok(text.includes('href="/roadmap/#' + name + '"'), name);
 });
 
 test("every page has a home link, community links and matching mobile and desktop menus", () => {
@@ -260,7 +274,7 @@ test("every page has a home link, community links and matching mobile and deskto
     assert.ok(mobile?.includes('aria-label="Directory"'), file);
     assert.equal(mobile.trim(), sidebar.trim(), file);
   }
-  const home = html.get("dist/index.html");
+  const home = html.get("dist/roadmap/index.html");
   for (const [, stage] of read("curriculum/README.md").matchAll(/^### (.+)$/gm))
     assert.ok(home.includes(`<h3>${stage}</h3>`), stage);
 });
@@ -348,7 +362,7 @@ test("Astro emits one static page per source with native navigation", () => {
   }
   assert.deepEqual(rendered.sort(), sources.sort());
   assert.equal(
-    html.get("dist/index.html").match(/<details open\b/g)?.length,
+    html.get("dist/roadmap/index.html").match(/<details open\b/g)?.length,
     1,
   );
 });

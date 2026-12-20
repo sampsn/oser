@@ -48,7 +48,7 @@ const issue = github + "/issues/new?template=content.yml&title=" + encodeURIComp
       </details>
     </header>
     <aside><Directory current={route} /></aside>
-    <main>
+    <main class={route === "/" ? "home" : undefined}>
       <slot />
       {file && neighbors.has(file) && <div id="comments" data-thread={threadId(file)}></div>}
     </main>

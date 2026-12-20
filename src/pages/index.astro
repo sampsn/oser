@@ -1,8 +1,12 @@
 ---
 import Layout from "../layouts/Directory.astro";
-import Roadmap from "../components/Roadmap.svelte";
-import { index } from "../lib/curriculum";
+import { landing, stats } from "../lib/curriculum";
+import { html } from "../lib/markdown";
+
+const source = landing.source
+  .replace("{{projects}}", String(stats.projects))
+  .replace("{{exercises}}", String(stats.exercises));
 ---
-<Layout {...index}>
-  <Roadmap />
+<Layout {...landing}>
+  <Fragment set:html={html(landing.file, source)} />
 </Layout>

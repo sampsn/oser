@@ -11,6 +11,6 @@
   {#if after}
     <a href={after.route}>Next · {after.position === "final" ? "Final project" : after.position}</a>
   {:else}
-    <a href="/">All projects</a>
+    <a href="/roadmap/">All projects</a>
   {/if}
 </nav>

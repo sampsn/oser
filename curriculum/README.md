@@ -1,6 +1,6 @@
 # Open Systems Engineering Roadmap
 
-Start with Unix tools in C, then build a shell, a memory allocator and a TCP server. Read the [study guide](guide.md) or go straight to [the first exercise](01-unix-tools/01a.md).
+Build small tools so you have the foundations to engineer larger systems. Read the [study guide](guide.md) or go straight to [the first exercise](01-unix-tools/01a.md).
 
 ## Foundation
 
@@ -22,20 +22,6 @@ Start with Unix tools in C, then build a shell, a memory allocator and a TCP ser
 - [C++ binary record library](08-records/README.md)
 - [Parallel file search in C++](09-search/README.md)
 - [Multi-client TCP echo server](12-tcp/README.md)
-
-## OS and Kernels
-
-Implement scheduling policies, trace xv6 system calls and build Linux device drivers.
-
-- [CPU scheduling simulator](10-scheduler/README.md)
-- [xv6 process monitor](11-xv6/README.md)
-- [Buddy and slab allocator simulator](K01-pages/README.md)
-- [Disk image filesystem](S01-filesystem/README.md)
-- [Linux status character device](K02-module/README.md)
-- [Linux byte queue driver](K03-driver/README.md)
-- [Linux per-CPU statistics patch](K04-kernel/README.md)
-- [macOS virtual memory monitor](M01-darwin/README.md) · Optional
-- [Linux kernel regression testing](Q01-releases/README.md) · Optional
 
 ## Networking
 
@@ -64,6 +50,37 @@ Measure how memory access, instruction choice and CPU scheduling affect a worklo
 - [CPU scheduling simulator](10-scheduler/README.md)
 - [SIMD word counter optimization](A01-cpu/README.md)
 - [Linux performance monitor](13-monitor/README.md)
+
+## OS and Kernels
+
+Both paths start with the scheduler simulator and xv6. Then choose Linux kernel development or operating system internals.
+
+### Start here
+
+- [CPU scheduling simulator](10-scheduler/README.md)
+- [xv6 process monitor](11-xv6/README.md)
+
+### Linux kernel development
+
+Goal: a tested kernel patch that another developer could review. The patch project does not require the queue driver, but the driver teaches sleeping, wakeups and safe removal first.
+
+- [Linux status character device](K02-module/README.md)
+- [Linux byte queue driver](K03-driver/README.md)
+- [Linux per-CPU statistics patch](K04-kernel/README.md)
+- [Linux kernel regression testing](Q01-releases/README.md) · Optional
+
+### Operating system internals
+
+Goal: explain and change the memory and storage parts of a small kernel.
+
+- [Buddy and slab allocator simulator](K01-pages/README.md)
+- [Disk image filesystem](S01-filesystem/README.md)
+
+### Optional: macOS
+
+Needs a Mac. It does not lead to the Linux path.
+
+- [macOS virtual memory monitor](M01-darwin/README.md) · Optional
 
 ## Reference
 

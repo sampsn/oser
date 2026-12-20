@@ -16,10 +16,13 @@ export const slug = (text: string) =>
     .replaceAll(" ", "-");
 
 const home = "README.md";
+// The landing page lives at "/". The roadmap index moves to /roadmap/.
+const front = "landing.md";
 // Published files keep their GitHub edit paths. New files use their names as slugs.
 const aliases = new Map(Object.entries(paths));
 function routeId(file: string) {
-  if (file === home) return "";
+  if (file === front) return "";
+  if (file === home) return "roadmap";
   const folder = path.dirname(file);
   const stem = path.basename(file, ".md").toLowerCase();
   if (folder === ".") return stem;
@@ -80,6 +83,7 @@ export function resolve(file: string, dest: string) {
 }
 
 export const index = resolve(home, home).page;
+export const landing = resolve(home, front).page;
 export const navigation = [
   "Roadmap",
   "Guide",
@@ -88,7 +92,7 @@ export const navigation = [
   "Techniques",
 ].map((label) => ({
   label,
-  route: label === "Roadmap" ? "/" : "/" + label.toLowerCase() + "/",
+  route: "/" + label.toLowerCase() + "/",
 }));
 
 export interface Neighbors {
@@ -169,7 +173,11 @@ export const ordered = [
     (name) => resolve(home, name + ".md").page,
   ),
 ];
+export const stats = {
+  projects: projects.size,
+  exercises: projectPages.length - projects.size,
+};
 for (const page of pages.values()) {
-  if (!ordered.includes(page))
+  if (page !== landing && !ordered.includes(page))
     throw Error("Not listed in the roadmap: " + page.file);
 }
