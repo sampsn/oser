@@ -28,6 +28,7 @@ const slug = (text) =>
 const pages = new Map(),
   routes = new Set();
 const home = "README.md";
+const front = "landing.md";
 const navigation = new Map([
   [home, "Roadmap"],
   ["guide.md", "Guide"],
@@ -46,7 +47,13 @@ for (const file of readdirSync("curriculum", { recursive: true }).sort()) {
   const title = heading.replaceAll("\x60", "");
   const code = title.split(" · ")[0];
   const id =
-    file === home ? "" : file.includes("/") ? slug(code) : file.slice(0, -3);
+    file === front
+      ? ""
+      : file === home
+        ? "roadmap"
+        : file.includes("/")
+          ? slug(code)
+          : file.slice(0, -3);
   const route = id ? "/" + id + "/" : "/";
   if (routes.has(route) || !/^[a-z0-9-]*$/.test(id))
     throw Error("Invalid or repeated page code in " + file);
@@ -97,7 +104,7 @@ const ordered = [
   ...["books", "techniques", "dsa"].map((s) => pages.get(s + ".md")),
 ];
 for (const page of pages.values())
-  if (!ordered.includes(page))
+  if (page.file !== front && !ordered.includes(page))
     throw Error("Not listed in the roadmap: " + page.file);
 
 function html(file, source) {
@@ -161,13 +168,14 @@ function neighbors(page) {
     link(project.route, project.title),
     after
       ? link(after.route, "Next · " + after.code)
-      : link("/", "All projects"),
+      : link(pages.get(home).route, "All projects"),
   ];
   return `<nav aria-label="Exercise navigation">${links.filter(Boolean).join(" &nbsp; | &nbsp; ")}</nav>`;
 }
 
 function document(page, body) {
   const { title, route, file } = page;
+  const roadmap = pages.get(home).route;
   const nav = [...navigation].map(([f, label]) =>
     f === file
       ? `<b aria-current="page">${label}</b>`
@@ -188,24 +196,24 @@ function document(page, body) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${escape(title)} · OSER</title>
+<title>${escape(title + " · OSER")}</title>
 <meta name="description" content="Learn C, C++, operating systems, networking and distributed systems through practical projects in the Open Systems Engineering Roadmap.">
 <link rel="canonical" href="https://oser.cc${route}">
 <link rel="icon" type="image/svg+xml" href="/oser.svg">
 <script src="/mode.js"></script>
-${file === home ? '<script src="/legacy.js" defer></script>' : ""}
+${route === "/" ? '<script src="/legacy.js" defer></script>' : ""}
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <aside><nav aria-label="Directory">
-<b>~oser/</b> <button type="button" id="mode" hidden>Light mode</button>
+<a href="/" class="brand"${route === "/" ? ' aria-current="page"' : ""}>~oser/</a> <button type="button" id="mode" hidden>Light mode</button>
 ${nav.join(" ")} ${link(github, "GitHub")}
 <p>Projects</p>
-${groups.map((g) => link("/#" + slug(g), g)).join(" ")}
+${groups.map((g) => link(roadmap + "#" + slug(g), g)).join(" ")}
 <p>Elsewhere</p>
 ${link(github + "/discussions", "Discussions")} ${link(github + "/issues", "Issues")}
 </nav></aside>
-<main>${body}</main>
+<main${route === "/" ? ' class="home"' : ""}>${body}</main>
 <footer>${edit}
 <p>Download <a href="/systems-engineering-roadmap.md" download>Markdown</a> · <a href="/systems-engineering-roadmap.zip" download>Obsidian ZIP</a></p>
 <p>OSER · Gabriel Sampson and contributors · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · ${link(github + "/blob/main/PRIVACY.md", "Privacy")}</p>
@@ -226,11 +234,24 @@ for (const page of ordered) {
   mkdirSync("dist" + page.route, { recursive: true });
   writeFileSync("dist" + page.route + "index.html", document(page, body));
 }
+const front_page = pages.get(front);
+writeFileSync(
+  "dist/index.html",
+  document(
+    front_page,
+    html(
+      front,
+      front_page.source
+        .replace("{{projects}}", order.size)
+        .replace("{{exercises}}", projectFiles.length - order.size),
+    ),
+  ),
+);
 writeFileSync(
   "dist/404.html",
   document(
     { title: "Page not found", route: "/" },
-    "<h1>Page not found</h1><p>Return to the <a href='/'>roadmap</a> to find a project.</p>",
+    "<h1>Page not found</h1><p>Return to the <a href='/roadmap/'>roadmap</a> to find a project.</p>",
   ),
 );
 
@@ -242,9 +263,12 @@ for (const [old, id] of Object.entries(legacy))
 writeFileSync(
   "dist/legacy.js",
   `const routes = new Map(Object.entries(${JSON.stringify(legacy)}));
+const groups = new Set(${JSON.stringify(groups.map(slug))});
 function followOldLink() {
-  const id = routes.get(location.hash.slice(1));
+  const hash = location.hash.slice(1);
+  const id = routes.get(hash);
   if (id) location.replace("/" + id + "/");
+  else if (groups.has(hash)) location.replace("/roadmap/#" + hash);
 }
 followOldLink();
 window.addEventListener("hashchange",followOldLink);\n`,

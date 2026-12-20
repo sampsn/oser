@@ -64,9 +64,21 @@ html[data-light] { color-scheme: light; }
   border: 0;
   background: none;
 }
-aside nav > b:first-child { display: inline; }
+aside nav > .brand { display: inline; font-weight: bold; text-decoration: none; color: inherit; }
+aside nav > .brand:hover { text-decoration: underline; }
 main > nav + h1 { margin-top: .7em; }
 @media (width < 48rem) {
   #mode { margin-right: .5em; }
   aside nav > a { display: inline-block; }
 }
+
+/* Landing page */
+.home h1 { font-size: 2em; margin-top: .3em; }
+.home h1 + p { font-size: 1.12em; max-width: 38em; }
+.actions { display: flex; flex-wrap: wrap; gap: .6em 1.2em; align-items: center; margin-block: 1.4em; }
+.button { display: inline-block; padding: .5em 1em; border: 1px solid #f0ce82; border-radius: 3px; font-weight: bold; text-decoration: none; color: #151719; background: #f0ce82; }
+.button:visited { color: #151719; }
+.button:hover { color: #151719; background: #f7dea6; }
+[data-light] .button, [data-light] .button:visited { color: #fffef9; background: #7e3b0c; border-color: #7e3b0c; }
+[data-light] .button:hover { color: #fffef9; background: #9a4a14; }
+.home pre { display: inline-block; max-width: 100%; margin: 0; padding: .8em 1.2em; border: 1px dotted #777; }

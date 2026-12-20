@@ -23,20 +23,6 @@ Start with Unix tools in C, then build a shell, a memory allocator and a TCP ser
 - [09 · Parallel file search in C++](09-search/README.md)
 - [12 · Multi-client TCP echo server](12-tcp/README.md)
 
-## OS and Kernels
-
-Implement scheduling policies, trace xv6 system calls and build Linux device drivers.
-
-- [10 · CPU scheduling simulator](10-scheduler/README.md)
-- [11 · xv6 process monitor](11-xv6/README.md)
-- [K01 · Buddy and slab allocator simulator](K01-pages/README.md)
-- [S01 · Disk image filesystem](S01-filesystem/README.md)
-- [K02 · Linux status character device](K02-module/README.md)
-- [K03 · Linux byte queue driver](K03-driver/README.md)
-- [K04 · Linux per-CPU statistics patch](K04-kernel/README.md)
-- [M01 · macOS virtual memory monitor](M01-darwin/README.md) · Optional
-- [Q01 · Linux kernel regression testing](Q01-releases/README.md) · Optional
-
 ## Networking
 
 Build network protocols and diagnose why traffic stalls.
@@ -64,6 +50,20 @@ Measure how memory access, instruction choice and CPU scheduling affect a worklo
 - [10 · CPU scheduling simulator](10-scheduler/README.md)
 - [A01 · SIMD word counter optimization](A01-cpu/README.md)
 - [13 · Linux performance monitor](13-monitor/README.md)
+
+## OS and Kernels
+
+Implement scheduling policies, trace xv6 system calls and build Linux device drivers.
+
+- [10 · CPU scheduling simulator](10-scheduler/README.md)
+- [11 · xv6 process monitor](11-xv6/README.md)
+- [K01 · Buddy and slab allocator simulator](K01-pages/README.md)
+- [S01 · Disk image filesystem](S01-filesystem/README.md)
+- [K02 · Linux status character device](K02-module/README.md)
+- [K03 · Linux byte queue driver](K03-driver/README.md)
+- [K04 · Linux per-CPU statistics patch](K04-kernel/README.md)
+- [M01 · macOS virtual memory monitor](M01-darwin/README.md) · Optional
+- [Q01 · Linux kernel regression testing](Q01-releases/README.md) · Optional
 
 ## Reference
 

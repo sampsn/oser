@@ -126,4 +126,18 @@ test("previous shared URLs point only to published local pages", () => {
     window: { addEventListener() {} },
   });
   assert.equal(location.href, "/guide/");
+  location.hash = "#foundation";
+  vm.runInNewContext(read("dist/legacy.js"), {
+    location,
+    window: { addEventListener() {} },
+  });
+  assert.equal(location.href, "/roadmap/#foundation");
+});
+test("the landing page leads to the first exercise, the roadmap and every path", () => {
+  const text = html.get("dist/index.html");
+  assert.ok(text, "landing page");
+  for (const url of ["/01a/", "/roadmap/", "/guide/"])
+    assert.ok(text.includes('href="' + url + '"'), url);
+  for (const name of ["foundation", "os-and-kernels", "networking", "distributed-systems", "systems-performance"])
+    assert.ok(text.includes('href="/roadmap/#' + name + '"'), name);
 });

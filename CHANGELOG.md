@@ -2,6 +2,7 @@
 
 ## Static Directory
 
+- A landing page now introduces OSER at the home address. The roadmap moved to `/roadmap/`, and older `/#foundation`-style links redirect there.
 - Lessons, review questions and references now live together in [curriculum](curriculum/README.md). Edit any page on GitHub directly from the site.
 - OSER uses simple HTML, a light and dark mode, native disclosure lists and downloadable Markdown and ZIP editions.
 - The interactive Workspace, accounts, sync, scheduled review and comments are paused. Existing account records are retained separately. See [privacy](PRIVACY.md).
