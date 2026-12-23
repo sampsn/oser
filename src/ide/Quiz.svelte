@@ -3,6 +3,7 @@
   import type { Studio } from "./studio.svelte";
   import { dailyPlan, localDay, type Card, type Rating } from "./review";
   import Question from "./Question.svelte";
+  import Icon from "./Icon.svelte";
   let {studio: s}: {studio: Studio} = $props();
   const daily = $derived(s.view === "review");
   const study = $derived(s.practice);
@@ -40,6 +41,25 @@
       panel.parentElement!.scrollTop = 0;
     });
   }
+  // Step between questions with ←/→ unless the reader is typing.
+  function keys(e: KeyboardEvent) {
+    if (daily || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const target = e.target as HTMLElement;
+    if (target !== document.body && !panel.contains(target)) return;
+    if (target.closest("input, textarea, select, [contenteditable]")) return;
+    const step = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0;
+    const index = s.quizIndex + step;
+    if (!step || index < 0 || index >= deck.length) return;
+    e.preventDefault();
+    move(index);
+  }
+  // Jump to a typed question number, clamped to the deck.
+  function jump(input: HTMLInputElement) {
+    const n = Number.parseInt(input.value, 10);
+    const index = Number.isNaN(n) ? s.quizIndex : Math.min(deck.length, Math.max(1, n)) - 1;
+    input.value = String(index + 1);
+    if (index !== s.quizIndex) move(index);
+  }
   function advance() {
     if (daily) move(0);
     else if (s.quizIndex < deck.length - 1) move(s.quizIndex + 1);
@@ -60,6 +80,8 @@
     {/each}
   </section>
 {/snippet}
+
+<svelte:window onkeydown={keys} />
 
 <div class="quiz" tabindex="-1" bind:this={panel}>
   {#if daily}
@@ -86,13 +108,43 @@
     {/if}
   {:else}
     <div class="summary">
-      <label>Question
-        <select value={s.quizIndex} onchange={e => move(Number(e.currentTarget.value))}>
-          {#each deck as item, i}
-            <option value={i}>{i+1}{study.recall(item)?.rating ? " ✓" : ""}</option>
-          {/each}
-        </select> of {deck.length}
-      </label>
+      <div class="step">
+        {#if deck.length > 1}
+          <button aria-label="Previous question" title="Previous question (←)"
+            disabled={s.quizIndex === 0} onclick={() => move(s.quizIndex - 1)}><Icon name="left" /></button>
+        {/if}
+        {#if deck.length > 1}
+          <label>Question
+            <input class="num" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go"
+              aria-label={"Question number, 1 to " + deck.length} value={s.quizIndex + 1}
+              style:width={String(deck.length).length + 1.6 + "ch"}
+              maxlength={String(deck.length).length}
+              onfocus={e => e.currentTarget.select()}
+              oninput={e => {
+                const input = e.currentTarget;
+                const digits = input.value.replace(/\D/g, "").replace(/^0+/, "");
+                input.value = digits && Number(digits) > deck.length ? String(deck.length) : digits;
+              }}
+              onchange={e => jump(e.currentTarget)}
+              onkeydown={e => {
+                const input = e.currentTarget;
+                if (e.key === "Enter") jump(input);
+                else if (e.key === "Escape") { input.value = String(s.quizIndex + 1); input.blur(); }
+                else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+                  e.preventDefault();
+                  input.value = String(s.quizIndex + 1 + (e.key === "ArrowUp" ? 1 : -1));
+                  jump(input);
+                }
+              }} />
+            of {deck.length}</label>
+        {:else}
+          <span>Question <b>1</b> of 1</span>
+        {/if}
+        {#if deck.length > 1}
+          <button aria-label="Next question" title="Next question (→)"
+            disabled={s.quizIndex === deck.length - 1} onclick={() => move(s.quizIndex + 1)}><Icon name="right" /></button>
+        {/if}
+      </div>
       <button class="link" onclick={() => s.open("review")}>Daily review →</button>
     </div>
     <div class="progress" aria-label={reviewed + " of " + deck.length + " reviewed"}>
@@ -129,6 +181,14 @@
   .summary {margin-bottom:12px}
   .summary label {display:flex; align-items:center; gap:6px;}
   select {padding:5px 6px; border-radius:5px; background:var(--panel); border:1px solid var(--border); color:var(--text);}
+  .step {display:flex; align-items:center; gap:2px; margin-left:-6px;}
+  .step span, .step label {display:flex; align-items:center; gap:5px; padding:0 4px;}
+  .step .num {padding:2px 0; text-align:center; border-radius:5px; background:var(--panel);
+    color:var(--text); font:600 13px var(--mono); border:1px solid var(--border);}
+  .step .num:hover {border-color:var(--soft);}
+  .step b {color:var(--text); font:600 13px var(--mono);}
+  .step button {height:26px; min-width:26px; padding:0;}
+  .step button :global(svg) {width:16px; height:16px;}
   .link {color:var(--link); font-size:13px; padding:0 2px}
   .source {display:inline-block; font-size:13px; margin:4px 0 12px;}
   .progress {display:flex; gap:3px; margin:0 0 12px;}
