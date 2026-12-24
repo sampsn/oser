@@ -1,6 +1,6 @@
 # Beginner prerequisites
 
-New to programming? Begin with the first step. If you can already write a loop and call a function, start with C. Try each checkpoint in the editor or a local terminal.
+New to programming? Begin with the first step. If you can already write a loop and call a function, start with step 2. Try each checkpoint in the editor on this website or a local terminal. If you do not have an environment on your local computer to work with code, doing step 3 will help.
 
 ## 1 · Run a small program
 
@@ -14,17 +14,19 @@ for (int i = 1; i <= 5; i++) {
 }
 ```
 
-## 2 · Learn enough C to read a program
+## 2 · C beyond the basics
+
+Whether you just finished the first weeks of Harvard’s CS50x or you already knew the basics, you’re ready to learn more of what C has to offer!
 
 Use [Beej’s Guide to C Programming][@beej] as your main text. Work through functions, [pointers][@pointers], [arrays][@arrays] and [strings][@strings]. Save the later chapters for when you need them.
 
-**Try it** · Write a function that counts characters up to the terminating zero byte. Compare it with [strlen(3)][@man7-strlen-3] on an empty string and on “hello”.
+**Try it** · Write a function that counts characters in a string from the beginning up to the terminating zero byte. Compare it with [strlen(3)][@man7-strlen-3] on an empty string and on “hello”.
 
 ## 3 · Development toolchain
 
 [Work through the toolchain →](toolchain.md)
 
-Set up a compiler, use the shell, follow environment variables, compile and link files, read warnings, debug with GDB or LLDB, automate tests with Make and save your changes with Git. Use one small program throughout.
+Set up a compiler, compile code, read warnings, try out GDB/LLDB to get used to a debugger, learn the fundamentals of Make and save your changes with Git. Use one small program throughout.
 
 ### Quick check
 
@@ -44,9 +46,9 @@ Use [Pro Git on recording changes][@git] to practice `git status`, `git diff`, s
 
 ## Ready for the roadmap?
 
-Before starting, try a tiny problem in a language you already know. Given an array of words, write a function that counts nonempty strings. A list containing an empty string, cat and dog gives two. An empty list gives zero. Try a simple record holding a name and a count. If that feels new, pause for [Beej’s C introduction][@hello] and read about variables, control flow, functions, arrays and structs in the [free book][@beej]. Pointers and manual memory management come later.
+Before starting, try a tiny problem. Given an array of words, write a function that counts nonempty strings. A list containing an empty string `""`, `"cat"` and `"dog"` gives two. An empty list gives zero. If things still feel unclear, go back to step 2.
 
-If you can explain the loop, pass a string to a function and fix a compiler error, try [the first Unix exercise](01-unix-tools/01a.md). Keep [the roadmap guide](guide.md) handy as you go.
+Assuming you are good with everything so far, try [the first Unix exercise](01-unix-tools/01a.md). Keep [the roadmap guide](guide.md) handy as you go.
 
 <!-- Generated source links · npm run knowledge:sync -->
 
