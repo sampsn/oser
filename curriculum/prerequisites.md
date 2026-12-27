@@ -18,6 +18,8 @@ for (int i = 1; i <= 5; i++) {
 
 Use [Beej’s Guide to C Programming][@beej] as your main text. Work through functions, [pointers][@pointers], [arrays][@arrays] and [strings][@strings]. Save the later chapters for when you need them.
 
+You can supplement Beej's guide with [Boot.dev’s Learn C][@bootdev-c] interactive course. It covers the same topics in the browser, from variables to pointers, strings and `malloc`. It uses C23, while these projects use C17. The first three chapters are interactive for free and the rest are read-only without a membership.
+
 **Try it** · Write a function that counts characters up to the terminating zero byte. Compare it with [strlen(3)][@man7-strlen-3] on an empty string and on “hello”.
 
 ## 3 · Development toolchain
@@ -56,6 +58,7 @@ If you can explain the loop, pass a string to a function and fix a compiler erro
 [@pointers]: https://beej.us/guide/bgc/html/split/pointers.html
 [@arrays]: https://beej.us/guide/bgc/html/split/arrays.html
 [@strings]: https://beej.us/guide/bgc/html/split/strings.html
+[@bootdev-c]: https://www.boot.dev/courses/learn-c
 [@man7-strlen-3]: https://man7.org/linux/man-pages/man3/strlen.3.html
 [@shell]: https://missing.csail.mit.edu/2020/course-shell/
 [@git]: https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository

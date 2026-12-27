@@ -651,3 +651,4 @@ One document per key. Each citation owns its label and optional locator. Run `np
 - [pg-locks](https://www.postgresql.org/docs/current/explicit-locking.html)
 - [pg-isolation](https://www.postgresql.org/docs/current/transaction-iso.html)
 - [pg-transactions](https://www.postgresql.org/docs/current/tutorial-transactions.html)
+- [bootdev-c](https://www.boot.dev/courses/learn-c)
