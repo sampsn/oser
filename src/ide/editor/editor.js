@@ -270,7 +270,7 @@ export async function startEditor({
   modes.hpp = modes.cpp;
   const cWords =
     "printf fprintf sprintf snprintf puts putchar getchar scanf fscanf sscanf fgets getline fflush stdin stdout stderr FILE EOF fopen fread fwrite fclose fseek ftell rewind fputs perror remove rename size_t int32_t uint32_t int64_t uint64_t malloc calloc realloc free exit abort atoi strtol strlen strcpy strncpy strcmp strstr memcpy memset memcmp assert abs sqrt pow sin cos time rand srand pthread_create pthread_join pthread_mutex_t pthread_mutex_lock pthread_mutex_unlock pthread_t atomic_int atomic_load atomic_store atomic_fetch_add true false nullptr constexpr bool typeof";
-  modes.rs = "text/x-rust";
+  modes.rs = "text/x-rustsrc";
   const cppWords =
     "cout cin cerr endl string string_view vector array map unordered_map set pair tuple optional variant unique_ptr shared_ptr make_unique make_shared move swap forward sort find min max size begin end thread jthread mutex lock_guard atomic filesystem ifstream ofstream getline format runtime_error exception chrono";
   const builtins = {
