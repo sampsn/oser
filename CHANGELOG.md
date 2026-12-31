@@ -1,5 +1,10 @@
 # Changes
 
+## C from the beginning
+
+- Start with [Basics](curriculum/README.md#basics), four projects for people who have never written C or never programmed. Its exercises go from a first greeting to a linked list that keeps itself in order, each with tests in the Workshop.
+- First visits now open the first Basics exercise. Returning visitors keep their place.
+
 ## Editor and debugger update
 
 - Set breakpoints, step through C, C++ and Zig, and inspect memory, variables and threads. The debugger replaces the C memory visualizer. Rust keeps Run, Check and diagnostics.

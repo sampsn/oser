@@ -11,7 +11,7 @@ const tracks = tree.tracks.filter(t => t.projects.some(p => p.route === (task?.p
 const lessons = tracks[0]?.projects.find(p => p.route === task?.project.route)?.lessons;
 const number = lessons ? lessons.indexOf(route) + 1 : 0;
 const github = "https://github.com/sampsn/oser";
-const target = task ? "/split" + route : "/split/unix/echo/?read=" + encodeURIComponent(route);
+const target = task ? "/split" + route : "/split/first-programs/hello/?read=" + encodeURIComponent(route);
 ---
 <!doctype html>
 <html lang="en">

@@ -1,11 +1,11 @@
 # Unix command-line utilities in C
 
 **Path** — Foundation\
-**Builds on** — Basic functions, loops, arrays and structs
+**Builds on** — Functions, loops, arrays and structs from [Basics](../pointers-and-memory/README.md)
 
 Build seven small commands that work on their own. Add a repeatable test for the first one before writing the second. Combine them into one program called `utils` that chooses a command from its first argument.
 
-**Before you start** — Write a function with two integer parameters and call it in a loop. If that feels unfamiliar, try the [beginner checkpoints](../prerequisites.md). For the first command, treat the argument list as an array of words. Inspect the bytes later in [hexdump](01e.md).
+**Before you start** — Write a function with two integer parameters and call it in a loop. If that feels unfamiliar, start with [Basics](../first-programs/README.md). For the first command, treat the argument list as an array of words. Inspect the bytes later in [hexdump](01e.md).
 
 **First pass** — Run each command on small inputs. Stop at the shared command table and a working build.
 

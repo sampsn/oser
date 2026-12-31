@@ -19,9 +19,10 @@
   let compact = $derived(studio?.layout === "split");
   let selected = $derived(tree.tracks.find(t => t.id === selection && contains(t.projects)) ??
     tree.tracks.find(t => contains(t.projects)));
+  let basics = $derived(tree.tracks.find(t => t.id === "basics")!);
   let foundation = $derived(tree.tracks.find(t => t.id === "foundation")!);
   let languages = $derived(tree.tracks.find(t => t.id === "language-practice")!);
-  let specializations = $derived(tree.tracks.filter(t => t !== foundation && t !== languages));
+  let specializations = $derived(tree.tracks.filter(t => ![basics, foundation, languages].includes(t)));
 
   function contains(projects: Project[]) {
     return projects.some(p => p.route === current || p.lessons.includes(current));
@@ -106,11 +107,11 @@
   {@const active = selected === t}
   <details data-group={t.id} open={active && !compact}>
     <summary class:here={active}>{name}
-      {#if compact && (t === foundation || t === languages)}<small>{t === foundation ? t.projects.length + " projects" : "C, C++, Rust, Zig"}</small>{/if}
+      {#if compact && [basics, foundation, languages].includes(t)}<small>{t === languages ? "C, C++, Rust, Zig" : t.projects.length + " projects"}</small>{/if}
     </summary>
     <div class="branch">
       {#if t === languages}
-        {@render link("/prerequisites/", "C basics", "#2--learn-enough-c-to-read-a-program")}
+        {@render link(basics.projects[0].route, "C basics")}
       {/if}
       {#each t.projects as p, i}
         {#if p.stage && t.projects[i-1]?.stage !== p.stage}
@@ -169,6 +170,7 @@
         {@render link("/prerequisites/", "Prerequisites")}
         {@render link("/toolchain/", "Development toolchain")}
         <div class="caption">Projects</div>
+        {@render track(basics, "Basics")}
         {@render track(foundation, "Foundation")}
         <details data-group="specializations" open={!compact && selected && specializations.includes(selected)}>
           <summary class:here={selected && specializations.includes(selected)}>Specializations{#if compact}<small>{specializations.length} areas</small>{/if}</summary>

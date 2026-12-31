@@ -2,7 +2,16 @@
 
 A project-by-project map of systems programming for CS students, junior developers and web developers. Each project breaks down into mini-projects with concepts to explore, sources to read and something you can test.
 
-Follow Foundation in order, choose a specialization or look up one idea. Start with the [prerequisites](prerequisites.md) if programming is new to you. See [how to use OSER](guide.md) or [set up your development toolchain](toolchain.md).
+Never written C, or never programmed at all? Start with Basics. If you know C already, follow Foundation in order, choose a specialization or look up one idea. See [how to use OSER](guide.md) or [set up your development toolchain](toolchain.md).
+
+## Basics
+
+Learn C from your first line of code. No programming experience needed. Skip ahead when you can write the sorted list at the end without help.
+
+- [First programs in C](first-programs/README.md)
+- [Functions, arrays and strings](functions-and-arrays/README.md)
+- [Pointers, structs and memory](pointers-and-memory/README.md)
+- [Recursion, sorting and linked lists](recursion-and-lists/README.md)
 
 ## Foundation
 

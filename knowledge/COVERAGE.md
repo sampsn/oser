@@ -2,11 +2,11 @@
 
 Generated from the build with `npm run knowledge:report`. Inspect [the research questions](RESEARCH.md), [the editorial decisions](REVIEW.md) and [the sequencing review](SEQUENCE.md) before using the counts.
 
-The mapping covers 180 shared concepts and 790 scoped applications in 230 assignments. The source registry holds 649 distinct document addresses. Section links stay with their use. Names in book citations without a URL remain in the prose.
+The mapping covers 180 shared concepts and 842 scoped applications in 253 assignments. The source registry holds 656 distinct document addresses. Section links stay with their use. Names in book citations without a URL remain in the prose.
 
-The first 221 assignments are the existing core roadmap. The other 9 are the optional Workshop language sets. 2 concepts appear only in those sets. [Ownership and borrowing in Rust](topics/06-languages.md#ownership-and-borrowing-in-rust) · [Slices and error unions in Zig](topics/06-languages.md#slices-and-error-unions-in-zig).
+The first 244 assignments are the existing core roadmap. The other 9 are the optional Workshop language sets. 2 concepts appear only in those sets. [Ownership and borrowing in Rust](topics/06-languages.md#ownership-and-borrowing-in-rust) · [Slices and error unions in Zig](topics/06-languages.md#slices-and-error-unions-in-zig).
 
-Of the 180 concepts, 125 reach more than one project, 55 stay within one project, and 10 have a single exercise or final. A repeat can be a reference or an extension. It is evidence of a place to practice, never proof of mastery.
+Of the 180 concepts, 128 reach more than one project, 52 stay within one project, and 8 have a single exercise or final. A repeat can be a reference or an extension. It is evidence of a place to practice, never proof of mastery.
 
 ## Sequence checks
 
@@ -14,6 +14,7 @@ For each route the scan starts empty. At each step it credits the topics explici
 
 | Route | Steps | Topics | Background needed before a first mapped use |
 | --- | ---: | ---: | --- |
+| Basics | 23 | 28 | None in this scan |
 | Foundation | 74 | 96 | None in this scan |
 | OS and Kernels | 47 | 78 | address, allocation, arrays, atomic, bits, bounded, bounds, build, checked, control, cost, cpp, endian, fail, fd, fragment, framing, functions, identity, instructions, integers, layout, linkage, local, measure, paging, paths, pointers, process, race, scan, sockets, state, streams, syscall, tcp, terminal, testing, threads, tree, validation, wire |
 | Networking | 28 | 52 | address, arrays, atomic, bits, bounded, bounds, checked, control, cost, endian, instructions, lifetime, measure, partial, paths, pointers, process, race, readiness, scan, sockets, stack, state, streams, syscall, testing, wire |
@@ -35,41 +36,41 @@ Left to right follows first appearance in the full map. A second project is sele
 
 | Concept | Direct preparation | First use | Different project or next use | Tasks / projects |
 | --- | --- | --- | --- | ---: |
-| [Values, branches and loops](topics/01-programs.md#values-branches-and-loops) | — | [unix/echo](../curriculum/01-unix-tools/01a.md) | Single use | 1 / 1 |
-| [Functions and contracts](topics/01-programs.md#functions-and-contracts) | control | [unix/echo](../curriculum/01-unix-tools/01a.md) | [buffers/libbytes](../curriculum/02-text/02-final.md) | 4 / 4 |
-| [Shell commands and redirection](topics/01-programs.md#shell-commands-and-redirection) | — | [unix/echo](../curriculum/01-unix-tools/01a.md) | Single use | 1 / 1 |
-| [From source to executable](topics/01-programs.md#from-source-to-executable) | functions | [unix/echo](../curriculum/01-unix-tools/01a.md) | [parallel-search/reverse-lines](../curriculum/09-search/09a.md) | 6 / 4 |
-| [Declarations, symbols and loading](topics/01-programs.md#declarations-symbols-and-loading) | build | [unix/command-suite](../curriculum/01-unix-tools/01-final.md) | [buffers/dlopen](../curriculum/02-text/02e.md) | 8 / 6 |
-| [Preprocessing and build dependencies](topics/01-programs.md#preprocessing-and-build-dependencies) | build | [unix/command-suite](../curriculum/01-unix-tools/01-final.md) | [buffers/libbytes](../curriculum/02-text/02-final.md) | 9 / 7 |
-| [Repeatable tests and regression cases](topics/01-programs.md#repeatable-tests-and-regression-cases) | functions | [unix/tests](../curriculum/01-unix-tools/01b.md) | [allocators/alignment](../curriculum/05-allocators/05a.md) | 16 / 15 |
-| [Diagnostics and debugging](topics/01-programs.md#diagnostics-and-debugging) | build | [unix/tests](../curriculum/01-unix-tools/01b.md) | [lru-cache/bitmap](../curriculum/03-cache/03c.md) | 3 / 3 |
-| [Runtime checking and undefined behavior](topics/01-programs.md#runtime-checking-and-undefined-behavior) | testing, bounds | [unix/head](../curriculum/01-unix-tools/01f.md) | [buffers/resizable-array](../curriculum/02-text/02a.md) | 4 / 4 |
+| [Values, branches and loops](topics/01-programs.md#values-branches-and-loops) | — | [first-programs/hello](../curriculum/first-programs/hello.md) | [functions-and-arrays/vowels](../curriculum/functions-and-arrays/vowels.md) | 8 / 4 |
+| [Functions and contracts](topics/01-programs.md#functions-and-contracts) | control | [first-programs/hello](../curriculum/first-programs/hello.md) | [functions-and-arrays/prime](../curriculum/functions-and-arrays/prime.md) | 9 / 8 |
+| [Shell commands and redirection](topics/01-programs.md#shell-commands-and-redirection) | — | [first-programs/hello](../curriculum/first-programs/hello.md) | [unix/echo](../curriculum/01-unix-tools/01a.md) | 2 / 2 |
+| [From source to executable](topics/01-programs.md#from-source-to-executable) | functions | [first-programs/hello](../curriculum/first-programs/hello.md) | [functions-and-arrays/debugging](../curriculum/functions-and-arrays/debugging.md) | 10 / 7 |
+| [Declarations, symbols and loading](topics/01-programs.md#declarations-symbols-and-loading) | build | [pointers-and-memory/files](../curriculum/pointers-and-memory/files.md) | [unix/command-suite](../curriculum/01-unix-tools/01-final.md) | 9 / 7 |
+| [Preprocessing and build dependencies](topics/01-programs.md#preprocessing-and-build-dependencies) | build | [pointers-and-memory/files](../curriculum/pointers-and-memory/files.md) | [unix/command-suite](../curriculum/01-unix-tools/01-final.md) | 10 / 8 |
+| [Repeatable tests and regression cases](topics/01-programs.md#repeatable-tests-and-regression-cases) | functions | [functions-and-arrays/debugging](../curriculum/functions-and-arrays/debugging.md) | [pointers-and-memory/gradebook](../curriculum/pointers-and-memory/gradebook.md) | 19 / 18 |
+| [Diagnostics and debugging](topics/01-programs.md#diagnostics-and-debugging) | build | [first-programs/compiler-errors](../curriculum/first-programs/compiler-errors.md) | [functions-and-arrays/debugging](../curriculum/functions-and-arrays/debugging.md) | 5 / 5 |
+| [Runtime checking and undefined behavior](topics/01-programs.md#runtime-checking-and-undefined-behavior) | testing, bounds | [pointers-and-memory/gradebook](../curriculum/pointers-and-memory/gradebook.md) | [recursion-and-lists/sorted-list](../curriculum/recursion-and-lists/sorted-list.md) | 6 / 6 |
 | [Arguments to a program](topics/01-programs.md#arguments-to-a-program) | terminal, arrays | [unix/echo](../curriculum/01-unix-tools/01a.md) | [shell/parsing](../curriculum/04-shell/04d.md) | 2 / 2 |
-| [Standard streams and exit status](topics/01-programs.md#standard-streams-and-exit-status) | terminal, functions | [unix/echo](../curriculum/01-unix-tools/01a.md) | [shell/fork-exec](../curriculum/04-shell/04a.md) | 5 / 4 |
-| [Buffered I/O and EOF](topics/01-programs.md#buffered-io-and-eof) | streams | [unix/cat](../curriculum/01-unix-tools/01c.md) | [buffers/line-reader](../curriculum/02-text/02b.md) | 5 / 3 |
-| [Failure contracts and cleanup](topics/01-programs.md#failure-contracts-and-cleanup) | functions | [unix/cat](../curriculum/01-unix-tools/01c.md) | [buffers/resizable-array](../curriculum/02-text/02a.md) | 23 / 15 |
+| [Standard streams and exit status](topics/01-programs.md#standard-streams-and-exit-status) | terminal, functions | [first-programs/seconds](../curriculum/first-programs/seconds.md) | [functions-and-arrays/vowels](../curriculum/functions-and-arrays/vowels.md) | 9 / 6 |
+| [Buffered I/O and EOF](topics/01-programs.md#buffered-io-and-eof) | streams | [functions-and-arrays/vowels](../curriculum/functions-and-arrays/vowels.md) | [unix/cat](../curriculum/01-unix-tools/01c.md) | 6 / 4 |
+| [Failure contracts and cleanup](topics/01-programs.md#failure-contracts-and-cleanup) | functions | [pointers-and-memory/above-average](../curriculum/pointers-and-memory/above-average.md) | [unix/cat](../curriculum/01-unix-tools/01c.md) | 25 / 16 |
 
 ### Bytes, objects and memory
 
 | Concept | Direct preparation | First use | Different project or next use | Tasks / projects |
 | --- | --- | --- | --- | ---: |
-| [Bits, bytes and masks](topics/02-data.md#bits-bytes-and-masks) | — | [unix/wc](../curriculum/01-unix-tools/01d.md) | [lru-cache/bitmap](../curriculum/03-cache/03c.md) | 9 / 7 |
-| [Integer range and conversion](topics/02-data.md#integer-range-and-conversion) | bits | [unix/wc](../curriculum/01-unix-tools/01d.md) | [lru-cache/bitmap](../curriculum/03-cache/03c.md) | 5 / 4 |
-| [Checked sizes and limits](topics/02-data.md#checked-sizes-and-limits) | integers | [unix/wc](../curriculum/01-unix-tools/01d.md) | [allocators/alignment](../curriculum/05-allocators/05a.md) | 12 / 8 |
+| [Bits, bytes and masks](topics/02-data.md#bits-bytes-and-masks) | — | [first-programs/seconds](../curriculum/first-programs/seconds.md) | [functions-and-arrays/capitals](../curriculum/functions-and-arrays/capitals.md) | 12 / 10 |
+| [Integer range and conversion](topics/02-data.md#integer-range-and-conversion) | bits | [first-programs/seconds](../curriculum/first-programs/seconds.md) | [pointers-and-memory/bits](../curriculum/pointers-and-memory/bits.md) | 8 / 6 |
+| [Checked sizes and limits](topics/02-data.md#checked-sizes-and-limits) | integers | [pointers-and-memory/above-average](../curriculum/pointers-and-memory/above-average.md) | [unix/wc](../curriculum/01-unix-tools/01d.md) | 13 / 9 |
 | [Floating-point precision](topics/02-data.md#floating-point-precision) | bits | [unix/hexdump](../curriculum/01-unix-tools/01e.md) | Single use | 1 / 1 |
 | [Byte order](topics/02-data.md#byte-order) | bits | [unix/hexdump](../curriculum/01-unix-tools/01e.md) | [tcp/frame-encoder](../curriculum/12-tcp/12c.md) | 4 / 4 |
-| [Arrays and indexing](topics/02-data.md#arrays-and-indexing) | control | [unix/echo](../curriculum/01-unix-tools/01a.md) | [buffers/resizable-array](../curriculum/02-text/02a.md) | 4 / 3 |
-| [C strings and sentinels](topics/02-data.md#c-strings-and-sentinels) | arrays | [unix/echo](../curriculum/01-unix-tools/01a.md) | [unix/grep](../curriculum/01-unix-tools/01h.md) | 2 / 1 |
-| [Text, characters and encodings](topics/02-data.md#text-characters-and-encodings) | strings, bits | [unix/wc](../curriculum/01-unix-tools/01d.md) | [rust-practice/longest](../curriculum/rust-practice/longest.md) | 2 / 2 |
-| [Pointers and indirection](topics/02-data.md#pointers-and-indirection) | functions | [unix/head](../curriculum/01-unix-tools/01f.md) | [kernel-patch/seq-file](../curriculum/K04-kernel/K04d.md) | 4 / 3 |
-| [Ranges and pointer arithmetic](topics/02-data.md#ranges-and-pointer-arithmetic) | pointers, arrays | [unix/head](../curriculum/01-unix-tools/01f.md) | [buffers/resizable-array](../curriculum/02-text/02a.md) | 12 / 9 |
-| [Object lifetime and ownership](topics/02-data.md#object-lifetime-and-ownership) | pointers | [unix/head](../curriculum/01-unix-tools/01f.md) | [buffers/resizable-array](../curriculum/02-text/02a.md) | 35 / 19 |
+| [Arrays and indexing](topics/02-data.md#arrays-and-indexing) | control | [functions-and-arrays/reverse](../curriculum/functions-and-arrays/reverse.md) | [pointers-and-memory/position](../curriculum/pointers-and-memory/position.md) | 12 / 6 |
+| [C strings and sentinels](topics/02-data.md#c-strings-and-sentinels) | arrays | [functions-and-arrays/capitals](../curriculum/functions-and-arrays/capitals.md) | [pointers-and-memory/gradebook](../curriculum/pointers-and-memory/gradebook.md) | 5 / 3 |
+| [Text, characters and encodings](topics/02-data.md#text-characters-and-encodings) | strings, bits | [functions-and-arrays/capitals](../curriculum/functions-and-arrays/capitals.md) | [unix/wc](../curriculum/01-unix-tools/01d.md) | 3 / 3 |
+| [Pointers and indirection](topics/02-data.md#pointers-and-indirection) | functions | [pointers-and-memory/order](../curriculum/pointers-and-memory/order.md) | [recursion-and-lists/linked-list](../curriculum/recursion-and-lists/linked-list.md) | 10 / 5 |
+| [Ranges and pointer arithmetic](topics/02-data.md#ranges-and-pointer-arithmetic) | pointers, arrays | [pointers-and-memory/position](../curriculum/pointers-and-memory/position.md) | [unix/head](../curriculum/01-unix-tools/01f.md) | 13 / 10 |
+| [Object lifetime and ownership](topics/02-data.md#object-lifetime-and-ownership) | pointers | [pointers-and-memory/above-average](../curriculum/pointers-and-memory/above-average.md) | [recursion-and-lists/linked-list](../curriculum/recursion-and-lists/linked-list.md) | 37 / 21 |
 | [Borrowed views and invalidation](topics/02-data.md#borrowed-views-and-invalidation) | lifetime, bounds | [buffers/field-views](../curriculum/02-text/02c.md) | [records/mapped-files](../curriculum/08-records/08c.md) | 12 / 9 |
 | [Aliasing and typed access](topics/02-data.md#aliasing-and-typed-access) | pointers, lifetime | [buffers/field-views](../curriculum/02-text/02c.md) | [allocators/object-pool](../curriculum/05-allocators/05c.md) | 6 / 4 |
-| [Record layout and alignment](topics/02-data.md#record-layout-and-alignment) | bits, arrays | [buffers/libbytes](../curriculum/02-text/02-final.md) | [lru-cache/linked-list](../curriculum/03-cache/03a.md) | 13 / 8 |
+| [Record layout and alignment](topics/02-data.md#record-layout-and-alignment) | bits, arrays | [pointers-and-memory/top-score](../curriculum/pointers-and-memory/top-score.md) | [buffers/libbytes](../curriculum/02-text/02-final.md) | 14 / 9 |
 | [Tags and variants](topics/02-data.md#tags-and-variants) | layout, control | [shell/parsing](../curriculum/04-shell/04d.md) | [records/record-parser](../curriculum/08-records/08d.md) | 6 / 5 |
 | [Callbacks and dispatch](topics/02-data.md#callbacks-and-dispatch) | pointers, functions | [unix/command-suite](../curriculum/01-unix-tools/01-final.md) | [lru-cache/hash-table](../curriculum/03-cache/03b.md) | 10 / 8 |
-| [Dynamic allocation and failure](topics/02-data.md#dynamic-allocation-and-failure) | lifetime, checked, fail | [unix/grep](../curriculum/01-unix-tools/01h.md) | [buffers/resizable-array](../curriculum/02-text/02a.md) | 12 / 7 |
+| [Dynamic allocation and failure](topics/02-data.md#dynamic-allocation-and-failure) | lifetime, checked, fail | [pointers-and-memory/above-average](../curriculum/pointers-and-memory/above-average.md) | [recursion-and-lists/linked-list](../curriculum/recursion-and-lists/linked-list.md) | 15 / 9 |
 | [Free space and fragmentation](topics/02-data.md#free-space-and-fragmentation) | allocation, layout | [allocators/object-pool](../curriculum/05-allocators/05c.md) | [kernel-allocators/buddy](../curriculum/K01-pages/K01b.md) | 5 / 2 |
 | [Regions and bulk lifetimes](topics/02-data.md#regions-and-bulk-lifetimes) | allocation, layout | [allocators/arena](../curriculum/05-allocators/05b.md) | [records/librecords](../curriculum/08-records/08-final.md) | 4 / 2 |
 | [Pools, slots and free lists](topics/02-data.md#pools-slots-and-free-lists) | allocation, layout | [allocators/object-pool](../curriculum/05-allocators/05c.md) | [kernel-allocators/slab](../curriculum/K01-pages/K01c.md) | 5 / 3 |
@@ -79,19 +80,19 @@ Left to right follows first appearance in the full map. A second project is sele
 
 | Concept | Direct preparation | First use | Different project or next use | Tasks / projects |
 | --- | --- | --- | --- | ---: |
-| [Time and space cost](topics/03-algorithms.md#time-and-space-cost) | control | [buffers/resizable-array](../curriculum/02-text/02a.md) | [lru-cache/hash-table](../curriculum/03-cache/03b.md) | 6 / 4 |
-| [State machines and invariants](topics/03-algorithms.md#state-machines-and-invariants) | control | [unix/wc](../curriculum/01-unix-tools/01d.md) | [shell/job-control](../curriculum/04-shell/04f.md) | 12 / 10 |
+| [Time and space cost](topics/03-algorithms.md#time-and-space-cost) | control | [recursion-and-lists/sort](../curriculum/recursion-and-lists/sort.md) | [buffers/resizable-array](../curriculum/02-text/02a.md) | 8 / 5 |
+| [State machines and invariants](topics/03-algorithms.md#state-machines-and-invariants) | control | [first-programs/countdown](../curriculum/first-programs/countdown.md) | [functions-and-arrays/vowels](../curriculum/functions-and-arrays/vowels.md) | 16 / 13 |
 | [Dynamic arrays and amortized cost](topics/03-algorithms.md#dynamic-arrays-and-amortized-cost) | arrays, cost | [buffers/resizable-array](../curriculum/02-text/02a.md) | [lru-cache/hash-table](../curriculum/03-cache/03b.md) | 5 / 3 |
 | [Scans, windows and parsing](topics/03-algorithms.md#scans-windows-and-parsing) | arrays, state | [unix/wc](../curriculum/01-unix-tools/01d.md) | [buffers/line-reader](../curriculum/02-text/02b.md) | 12 / 8 |
-| [Linked lists](topics/03-algorithms.md#linked-lists) | pointers, lifetime | [lru-cache/linked-list](../curriculum/03-cache/03a.md) | [allocators/object-pool](../curriculum/05-allocators/05c.md) | 3 / 3 |
+| [Linked lists](topics/03-algorithms.md#linked-lists) | pointers, lifetime | [recursion-and-lists/linked-list](../curriculum/recursion-and-lists/linked-list.md) | [lru-cache/linked-list](../curriculum/03-cache/03a.md) | 5 / 4 |
 | [Hash tables and equality](topics/03-algorithms.md#hash-tables-and-equality) | arrays, cost | [lru-cache/hash-table](../curriculum/03-cache/03b.md) | [broker/topic-routing](../curriculum/07-broker/07-final.md) | 9 / 6 |
 | [Bitmaps and packed sets](topics/03-algorithms.md#bitmaps-and-packed-sets) | bits, arrays | [lru-cache/bitmap](../curriculum/03-cache/03c.md) | [kernel-allocators/page-bitmap](../curriculum/K01-pages/K01a.md) | 5 / 4 |
 | [Queues and circular storage](topics/03-algorithms.md#queues-and-circular-storage) | arrays, state | [shell/pipes](../curriculum/04-shell/04c.md) | [virtual-memory/page-replacement](../curriculum/06-memory/06e.md) | 15 / 12 |
-| [Stacks and nested work](topics/03-algorithms.md#stacks-and-nested-work) | arrays | [shell/syntax-tree](../curriculum/04-shell/04i.md) | [virtual-memory/memory-ranges](../curriculum/06-memory/06f.md) | 7 / 6 |
+| [Stacks and nested work](topics/03-algorithms.md#stacks-and-nested-work) | arrays | [recursion-and-lists/base](../curriculum/recursion-and-lists/base.md) | [shell/syntax-tree](../curriculum/04-shell/04i.md) | 8 / 7 |
 | [Trees and ordered lookup](topics/03-algorithms.md#trees-and-ordered-lookup) | stack | [shell/syntax-tree](../curriculum/04-shell/04i.md) | [virtual-memory/page-tables](../curriculum/06-memory/06b.md) | 9 / 7 |
 | [Balanced trees and rotations](topics/03-algorithms.md#balanced-trees-and-rotations) | tree, cost | [virtual-memory/memory-ranges](../curriculum/06-memory/06f.md) | [virtual-memory/red-black-tree](../curriculum/06-memory/06g.md) | 2 / 1 |
 | [Heaps and priority queues](topics/03-algorithms.md#heaps-and-priority-queues) | tree, arrays | [scheduling/round-robin](../curriculum/10-scheduler/10a.md) | [http/deadlines](../curriculum/N03-http/N03d.md) | 4 / 3 |
-| [Sorting and comparators](topics/03-algorithms.md#sorting-and-comparators) | cost, arrays | [linux-monitor/trace-sorting](../curriculum/13-monitor/13f.md) | [query/group](../curriculum/query/group.md) | 4 / 4 |
+| [Sorting and comparators](topics/03-algorithms.md#sorting-and-comparators) | cost, arrays | [recursion-and-lists/sort](../curriculum/recursion-and-lists/sort.md) | [linux-monitor/trace-sorting](../curriculum/13-monitor/13f.md) | 5 / 5 |
 | [Graphs and reachability](topics/03-algorithms.md#graphs-and-reachability) | state | [kernel-patch/build-order](../curriculum/K04-kernel/K04e.md) | [packets/reachability](../curriculum/N02-packets/N02e.md) | 7 / 6 |
 | [Dependencies and topological order](topics/03-algorithms.md#dependencies-and-topological-order) | graph | [kernel-patch/build-order](../curriculum/K04-kernel/K04e.md) | [transactions/conflicts](../curriculum/transactions/conflicts.md) | 3 / 2 |
 | [Shortest paths with nonnegative costs](topics/03-algorithms.md#shortest-paths-with-nonnegative-costs) | graph, cost | [packets/shortest-paths](../curriculum/N02-packets/N02f.md) | Single use | 1 / 1 |

@@ -65,6 +65,11 @@ export function lesson(route, page, project, split = false) {
       "beforebegin",
       `<div class="hint">${ico("code")}<span>${esc(test.hint)}</span></div>`,
     );
+  } else if (project.track === "Basics") {
+    task.insertAdjacentHTML(
+      "beforebegin",
+      `<div class="hint">${ico("code")}<span>Write your program in the editor and press Run. Then open Tests and pass every case before you move on.</span></div>`,
+    );
   } else if (!page.lang) {
     task.insertAdjacentHTML(
       "beforebegin",

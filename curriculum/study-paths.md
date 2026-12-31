@@ -1,5 +1,7 @@
 # Study paths
 
+**Basics** teaches C to someone who has never programmed. [First programs](first-programs/README.md) covers variables, branches and loops. [Functions, arrays and strings](functions-and-arrays/README.md) and [Pointers, structs and memory](pointers-and-memory/README.md) cover the rest of the C you need for Foundation. [Recursion, sorting and linked lists](recursion-and-lists/README.md) introduces ideas that return in the LRU cache and the search projects. Skip Basics if you could write that already.
+
 **Foundation** teaches how programs use operating system resources, share data and handle failures. Start with small C programs, then follow data across process boundaries, threads and network connections. The three stages build on one another. Follow the arrows for the suggested order. Exercise numbers start at 1 in each project.
 
 | Foundation stage | Order | Evidence to keep |

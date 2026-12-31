@@ -6,7 +6,7 @@
 
 ## The first visit
 
-A reader knows loops and functions in some language. They want to know what systems programming involves. Within one screen they should see a real command, where to read about arguments and how to start. For someone meeting programming for the first time, [a short set of checkpoints](../curriculum/prerequisites.md) precedes the first command. The local toolchain guide and downloadable text remain useful independently of the IDE.
+A reader knows loops and functions in some language. They want to know what systems programming involves. Within one screen they should see a real command, where to read about arguments and how to start. For someone meeting programming or C for the first time, [Basics](../curriculum/first-programs/README.md) precedes the first command. The local toolchain guide and downloadable text remain useful independently of the IDE.
 
 Watch someone try [echo](../curriculum/01-unix-tools/01a.md). Can they find the arguments field? Can they explain the empty middle argument? Do they understand why the [regression check](../curriculum/01-unix-tools/01b.md) uses the previous program in a fresh workspace? These are useful first usability questions. A completed checkbox cannot answer them.
 

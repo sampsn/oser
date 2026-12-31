@@ -151,7 +151,7 @@
       <details class="orientation">
         <summary>How to use this roadmap</summary>
         <p>New to systems programming? Start here. Build seven Unix commands in C, then combine them into one program. Each mini-project gives you a task, the concepts behind it and sources to read as you go.</p>
-        <p><a href="/prerequisites/">Check prerequisites</a> · <a href="/toolchain/">Set up your tools</a></p>
+        <p><a href="/first-programs/">New to C? Start with Basics</a> · <a href="/prerequisites/">Check prerequisites</a> · <a href="/toolchain/">Set up your tools</a></p>
       </details>
     {/if}
     {@html s.content.html}

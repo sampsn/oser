@@ -1,7 +1,8 @@
 # Least recently used (LRU) cache in C
 
 **Path** — Foundation\
-**Builds on** — [Byte buffers](../02-text/README.md)
+**Builds on** — [Byte buffers](../02-text/README.md)\
+**New to linked lists?** — [Build a simple one](../recursion-and-lists/linked-list.md) in Basics first
 
 Build a small store that remembers only a fixed number of key-value pairs. When it fills up, remove the entry that went unused the longest. This is least recently used (LRU) eviction.
 

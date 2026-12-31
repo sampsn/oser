@@ -30,7 +30,7 @@ You can also [file an issue](https://github.com/sampsn/oser/issues/new/choose) o
 
 ## Writing for learners
 
-Assume basic programming experience. Explain a term when an exercise first needs it. Describe a concrete program, an observable result and a useful boundary on the work. Leave implementation decisions to the reader.
+Assume basic programming experience, except in Basics, where an exercise may use only what earlier ones introduced. Explain a term when an exercise first needs it. Describe a concrete program, an observable result and a useful boundary on the work. Leave implementation decisions to the reader.
 
 For example, “Implement the command” leaves output ambiguous. “Print the arguments separated by one space and end with a newline. With no arguments, print just the newline” gives the learner a testable target.
 

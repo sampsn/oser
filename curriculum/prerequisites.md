@@ -1,6 +1,6 @@
 # Beginner prerequisites
 
-New to programming? Begin with the first step. If you can already write a loop and call a function, start with step 2. Try each checkpoint in the editor on this website or a local terminal. If you do not have an environment on your local computer to work with code, doing step 3 will help.
+New to programming? Work through [Basics](first-programs/README.md), four short projects that teach C from the first line, then come back for step 3. The first two steps are a quick check if you have written some code before. If you can already write a loop and call a function, start with step 2. Try each checkpoint in the editor on this website or a local terminal. If you do not have an environment on your local computer to work with code, doing step 3 will help.
 
 ## 1 · Run a small program
 

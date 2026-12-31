@@ -10,6 +10,7 @@ A **project** gives you something substantial to build. Each **mini-project** ad
 
 For example, start with [Unix command-line utilities](curriculum/01-unix-tools/README.md). The [first mini-project](curriculum/01-unix-tools/01a.md) asks you to implement `echo`. Look at how C passes arguments to `main`, read the linked sections, and try printing a few arguments. By the final project you’ll be combining several commands into one program.
 
+- **Never written C?** Start with [Basics](curriculum/first-programs/README.md). Four short projects go from your first line of code to pointers, memory and linked lists. No programming experience needed.
 - **New to systems programming?** Check the [prerequisites](curriculum/prerequisites.md) and [development toolchain](curriculum/toolchain.md), then follow [Foundation](curriculum/README.md#foundation) in order.
 - **Going deeper** — Explore operating systems, networking, distributed systems, performance, computer architecture, language runtimes or databases. [Career paths](knowledge/goals/) select exercises from the same map.
 - **Looking something up** — Browse [concepts](https://oser.cc/topics/), [data structures and algorithms](curriculum/dsa.md), [techniques](curriculum/techniques.md) and [books](curriculum/books.md).

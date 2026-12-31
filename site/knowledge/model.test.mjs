@@ -174,10 +174,15 @@ test("every application has an address, a reading and working reverse links in b
       .filter((x, i, a) => a.indexOf(x) === i).length,
   );
 });
-test("sequence scan finds no unexplained prior topic in Foundation or any specialization", () => {
+test("sequence scan finds no unexplained prior topic in Basics, Foundation or any specialization", () => {
   const learned = new Set();
+  assert.deepEqual(
+    graph.paths.slice(0, 2).map((p) => p.id),
+    ["basics", "foundation"],
+  );
   for (const [i, path] of graph.paths.entries()) {
-    const seen = i ? new Set(learned) : learned;
+    // Basics and Foundation build on each other. Specializations branch off.
+    const seen = i > 1 ? new Set(learned) : learned;
     for (const route of path.steps) {
       const step = byRoute.get(route);
       for (const topic of step.topics) seen.add(topic);

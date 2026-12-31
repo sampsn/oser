@@ -5,9 +5,9 @@
 
 {@html html(index.file, intro)}
 <div class="start">
-  <strong>First mini-project · Write an echo command</strong>
-  <p>Print the words you pass to a C program. Explore <a href="/topics/args/">arguments</a> and <a href="/topics/strings/">strings</a>, then check what happens with an empty input.</p>
-  <a href="/unix/echo/" data-path="foundation">Read the brief →</a>
+  <strong>First mini-project · Print a greeting in C</strong>
+  <p>Write and run your first program. No experience needed. Already know C? Start with <a href="/unix/echo/">an echo command</a> in Foundation.</p>
+  <a href="/first-programs/hello/" data-path="basics">Read the brief →</a>
 </div>
 {#each groups as group}
   <section>

@@ -21,8 +21,8 @@ Unix command-line utilities
 
 ## Where to start
 
-Check the [prerequisites](prerequisites.md), then work through Foundation in order. From there, explore specializations or follow a career path.
+New to C or to programming? Start with [Basics](first-programs/README.md). Otherwise check the [prerequisites](prerequisites.md), then work through Foundation in order. From there, explore specializations or follow a career path.
 
 Read a little, experiment with code and apply what you've learned. Use the built-in editor or [your own computer](toolchain.md).
 
-[Start here →](01-unix-tools/01a.md) · [Study paths](study-paths.md)
+[Start from zero →](first-programs/hello.md) · [Start Foundation →](01-unix-tools/01a.md) · [Study paths](study-paths.md)

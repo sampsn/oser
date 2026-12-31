@@ -70,7 +70,9 @@ suites["command-suite"] = Object.entries(suites).map(([name, tests]) => {
     args: (name + " " + test.args).trim(),
   };
 });
+const greeting = [sample("Greeting", "", "Hello, world!\n")];
 export function suite(route, checks = []) {
+  if (route === "/first-programs/hello/") return greeting;
   const unix = route.startsWith("/unix/") ? suites[route.split("/")[2]] : null;
   if (!checks.length) return unix || [];
   return [
